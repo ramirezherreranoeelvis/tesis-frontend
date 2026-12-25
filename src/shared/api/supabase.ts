@@ -1,9 +1,8 @@
 import { createClient } from '@supabase/supabase-js'
-
-const { VITE_SUPABASE_URL: url, VITE_SUPABASE_KEY: clave, VITE_DOMINIO_USUARIOS: dominio } = import.meta.env
+import { clave, dominio, opciones, url } from '../entorno'
 
 export const hayConexion = Boolean(url && clave && dominio)
-export const supabase = createClient(url || 'http://sin-configurar', clave || 'sin-configurar')
+export const supabase = createClient(url || 'http://sin-configurar', clave || 'sin-configurar', opciones)
 
 const SIN_RED = 'No hay conexión. Revisa tu internet e inténtalo otra vez.'
 interface Fallo { message: string; code?: string }

@@ -46,5 +46,4 @@ export const TEMARIO: Record<string, string[]> = {
   'Arte y Cultura': ['Líneas y formas', 'Colores', 'Collage', 'Teatro', 'Música peruana', 'Danzas', 'Máscaras', 'Modelado', 'Mural', 'Retablo ayacuchano', 'Títeres', 'Exposición final'],
 }
 
-/* Con esto se arma el correo de cada usuario: usuario@dominio. */
-export const DOMINIO = import.meta.env.VITE_DOMINIO_USUARIOS ?? ''
+export { dominio as DOMINIO } from './entorno'
