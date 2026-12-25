@@ -1,0 +1,9 @@
+{
+  "files": [],
+  /* Para que «bun test» también entienda los imports que empiezan con @/ */
+  "compilerOptions": { "paths": { "@/*": ["./src/*"] } },
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" }
+  ]
+}

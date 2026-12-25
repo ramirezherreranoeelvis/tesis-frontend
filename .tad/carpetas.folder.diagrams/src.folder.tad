@@ -1,0 +1,115 @@
+{
+  "root": "../../src",
+  "code": "\nfolder accesos as 'accesos' {\n  type: list\n  folder api as 'api'\n  folder components as 'components'\n  folder manager as 'manager'\n  folder page as 'page'\n  folder service as 'service'\n  folder templates as 'templates'\n}\n\nfolder authentication as 'authentication' {\n  type: list\n  folder api_2 as 'api'\n  folder components_2 as 'components'\n  folder localstorage as 'localstorage'\n  folder manager_2 as 'manager'\n  folder page_2 as 'page'\n  folder service_2 as 'service'\n  folder templates_2 as 'templates'\n}\n\nfolder avisos as 'avisos' {\n  type: list\n  folder api_3 as 'api'\n  folder components_3 as 'components'\n  folder manager_3 as 'manager'\n  folder page_3 as 'page'\n  folder service_3 as 'service'\n  folder templates_3 as 'templates'\n}\n\nfolder calificaciones as 'calificaciones' {\n  type: list\n  folder api_4 as 'api'\n  folder components_4 as 'components'\n  folder manager_4 as 'manager'\n  folder page_4 as 'page'\n  folder service_4 as 'service'\n  folder templates_4 as 'templates'\n}\n\nfolder colegio as 'colegio' {\n  type: list\n  folder api_5 as 'api'\n  folder components_5 as 'components'\n  folder manager_5 as 'manager'\n  folder page_5 as 'page'\n  folder service_5 as 'service'\n  folder templates_5 as 'templates'\n}\n\nfolder cursos as 'cursos' {\n  type: list\n  folder api_6 as 'api'\n  folder components_6 as 'components'\n  folder manager_6 as 'manager'\n  folder page_6 as 'page'\n  folder service_6 as 'service'\n  folder templates_6 as 'templates'\n}\n\nfolder horario as 'horario' {\n  type: list\n  folder components_7 as 'components'\n  folder manager_7 as 'manager'\n  folder page_7 as 'page'\n  folder service_7 as 'service'\n  folder templates_7 as 'templates'\n}\n\nfolder marco as 'marco' {\n  type: list\n  folder api_7 as 'api'\n  folder components_8 as 'components'\n  folder manager_8 as 'manager'\n  folder page_8 as 'page'\n  folder service_8 as 'service'\n  folder templates_8 as 'templates'\n}\n\nfolder panel as 'panel' {\n  type: list\n  folder api_8 as 'api'\n  folder components_9 as 'components'\n  folder manager_9 as 'manager'\n  folder page_9 as 'page'\n  folder service_9 as 'service'\n  folder templates_9 as 'templates'\n}\n\nfolder perfil as 'perfil' {\n  type: list\n  folder api_9 as 'api'\n  folder components_10 as 'components'\n  folder manager_10 as 'manager'\n  folder page_10 as 'page'\n  folder service_10 as 'service'\n  folder templates_10 as 'templates'\n}\n\nfolder sesiones as 'sesiones' {\n  type: list\n  folder api_10 as 'api'\n  folder components_11 as 'components'\n  folder manager_11 as 'manager'\n  folder page_11 as 'page'\n  folder service_11 as 'service'\n  folder templates_11 as 'templates'\n}\n\nfolder shared as 'shared' {\n  type: list\n  folder api_11 as 'api'\n  folder archivos as 'archivos'\n  folder components_12 as 'components'\n  folder estilos as 'estilos'\n  folder hooks as 'hooks'\n  folder lib as 'lib'\n  folder templates_12 as 'templates'\n  file constantes as 'constantes.ts'\n  file datosPrueba as 'datosPrueba.ts'\n  file tipos as 'tipos.ts'\n}\n\nfolder tareas as 'tareas' {\n  type: list\n  folder api_12 as 'api'\n  folder components_13 as 'components'\n  folder manager_12 as 'manager'\n  folder page_12 as 'page'\n  folder service_12 as 'service'\n  folder templates_13 as 'templates'\n  file tareasPrueba as 'tareasPrueba.ts'\n}\n\nfolder tutor as 'tutor' {\n  type: list\n  folder api_13 as 'api'\n  folder components_14 as 'components'\n  folder estilos_2 as 'estilos'\n  folder localstorage_2 as 'localstorage'\n  folder manager_13 as 'manager'\n  folder page_13 as 'page'\n  folder service_13 as 'service'\n  folder templates_14 as 'templates'\n  file tutorPrueba as 'tutorPrueba.ts'\n}\n\nfile App as 'App.tsx'\n\nfile main as 'main.tsx'\n\nfile plantillas as 'plantillas.tsx'\n",
+  "styles": {
+    "version": 1,
+    "nodes": {
+      "accesos": {
+        "x": 80,
+        "y": 70,
+        "width": 170,
+        "height": 158
+      },
+      "authentication": {
+        "x": 350,
+        "y": 70,
+        "width": 172,
+        "height": 176
+      },
+      "avisos": {
+        "x": 620,
+        "y": 70,
+        "width": 170,
+        "height": 158
+      },
+      "calificaciones": {
+        "x": 80,
+        "y": 256,
+        "width": 172,
+        "height": 158
+      },
+      "colegio": {
+        "x": 350,
+        "y": 274,
+        "width": 170,
+        "height": 158
+      },
+      "cursos": {
+        "x": 620,
+        "y": 256,
+        "width": 170,
+        "height": 158
+      },
+      "horario": {
+        "x": 80,
+        "y": 442,
+        "width": 170,
+        "height": 140
+      },
+      "marco": {
+        "x": 350,
+        "y": 460,
+        "width": 170,
+        "height": 158
+      },
+      "panel": {
+        "x": 620,
+        "y": 442,
+        "width": 170,
+        "height": 158
+      },
+      "perfil": {
+        "x": 80,
+        "y": 610,
+        "width": 170,
+        "height": 158
+      },
+      "sesiones": {
+        "x": 350,
+        "y": 646,
+        "width": 170,
+        "height": 158
+      },
+      "shared": {
+        "x": 620,
+        "y": 628,
+        "width": 170,
+        "height": 230
+      },
+      "tareas": {
+        "x": 80,
+        "y": 796,
+        "width": 176.5,
+        "height": 176
+      },
+      "tutor": {
+        "x": 350,
+        "y": 832,
+        "width": 170,
+        "height": 212
+      },
+      "App": {
+        "x": 818,
+        "y": 650,
+        "width": 150,
+        "height": 44
+      },
+      "main": {
+        "x": 80,
+        "y": 1000,
+        "width": 150,
+        "height": 44
+      },
+      "plantillas": {
+        "x": 548,
+        "y": 886,
+        "width": 174,
+        "height": 44
+      }
+    },
+    "edges": {},
+    "ports": {},
+    "providesInterfaces": {},
+    "requiredInterfaces": {}
+  }
+}

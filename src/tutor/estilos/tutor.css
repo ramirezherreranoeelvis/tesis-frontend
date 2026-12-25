@@ -1,0 +1,123 @@
+/* Lo propio del tutorial de Matemática. Lo que comparte con el de lectura está en shared/estilos/agente.css. */
+/* Fracción escrita */
+.t-fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.08;font-weight:700;margin:0 3px;font-variant-numeric:tabular-nums}
+.t-fr b:first-child{border-bottom:2.5px solid currentColor;padding:0 5px 2px}
+.t-fr b:last-child{padding:2px 5px 0}
+
+/* Herramientas de representación */
+.t-explica{margin-top:16px;max-width:60ch}
+.t-fila-barra{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;margin-bottom:12px}
+.t-tira{display:flex;height:64px;border:3px solid var(--tinta);border-radius:10px;overflow:hidden;background:#fff}
+.t-tira>*{flex:1;position:relative;border:0;border-right:2px solid var(--tinta);background:none;padding:0;min-width:0;display:grid;place-items:center;font-weight:700}
+.t-tira>*:last-child{border-right:0}
+.t-relleno{position:absolute;inset:0;background:var(--c);transform-origin:left;animation:llenar .35s ease-out both;animation-delay:calc(var(--i)*.16s + .15s)}
+.t-tira .t-num{position:relative;z-index:1;background:#fff;border-radius:7px;padding:0 7px}
+@keyframes llenar{from{transform:scaleX(0)}}
+.t-circulos{display:flex;flex-wrap:wrap;gap:20px;justify-content:center}
+.t-circulos figure{margin:0;text-align:center;flex:0 1 190px}
+.t-circulos svg{width:100%;display:block;margin-bottom:8px}
+.t-sector{animation:aparecer .3s ease-out both;animation-delay:calc(var(--i)*.16s + .15s)}
+@keyframes aparecer{from{opacity:0}}
+.t-recta{width:100%;max-width:560px;display:block;margin:auto}
+.t-recta text{font-size:17px;font-weight:700;text-anchor:middle;fill:var(--tinta)}
+.t-salto{fill:none;stroke-width:4;stroke-dasharray:1;stroke-dashoffset:0;animation:saltar .3s ease-out both;animation-delay:calc(var(--i)*.22s + .15s)}
+@keyframes saltar{from{stroke-dashoffset:1}}
+.t-grupos{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:10px}
+.t-grupo{border:3px solid var(--linea);border-radius:14px;padding:10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-content:center;min-height:72px}
+.t-grupo.t-toma{border-color:var(--c)}
+.t-ficha{width:18px;height:18px;border-radius:50%;background:#a9b6d0;animation:caer .3s ease-out both;animation-delay:calc(var(--i)*.03s)}
+.t-toma .t-ficha{background:var(--c)}
+@keyframes caer{from{transform:translateY(-22px);opacity:0}}
+
+/* Ayuda de lectura */
+.t-frase{display:block}.t-frase+.t-frase{margin-top:7px}
+.t-tutor mark{background:linear-gradient(transparent 12%,#ffe76b 12% 92%,transparent 92%);color:inherit;font-weight:750;padding:0 4px;border-radius:4px}
+.t-cuenta{color:var(--accion);font-weight:750;white-space:nowrap}
+.t-idea{font-weight:700;text-decoration:underline;text-decoration-color:var(--bien);text-decoration-thickness:3px;text-underline-offset:4px}
+.t-pista mark{background:#ffdc2e}
+
+/* Fórmula remarcada */
+.t-formula{background:var(--ojo-f);border:3px solid #ffdc2e;border-radius:14px;padding:10px 14px;margin:12px 0}
+.t-formula>strong{font-size:15px}
+.t-linea-f{display:grid;grid-template-columns:auto repeat(var(--n),auto);align-items:center;justify-content:center;justify-items:center;gap:5px 7px;font-size:22px;font-weight:700;color:var(--accion);padding:4px 0}
+.t-linea-f .t-op{color:var(--tinta)}
+.t-linea-f .t-nom{justify-self:end;font-size:14px;font-weight:600;line-height:1.15;color:var(--tinta);text-align:right;padding-right:8px;max-width:86px}
+.t-linea-f:not(.t-con) .t-nom{display:none}
+.t-linea-f:not(.t-con){grid-template-columns:repeat(var(--n),auto)}
+.t-mio{background:#fff;border-radius:8px;padding:1px 7px;color:var(--tinta)}
+.t-llave{justify-self:stretch;text-align:center;color:var(--tinta);border-bottom:3px solid var(--accion);padding-bottom:2px}
+.t-misma{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;background:#e3ebfb;border:3px solid #8fa8dd;border-radius:14px;padding:10px 14px;margin-top:12px}
+.t-misma b{font-size:24px;color:var(--accion);white-space:nowrap}
+.t-formula ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px}
+.t-formula li b{color:var(--accion);margin-right:6px}
+.t-formula.t-corta .t-linea-f{font-size:19px}
+
+/* Ideas generales: etiqueta y comentario */
+.t-etiqueta{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 8px;min-height:44px;margin-top:10px;padding:5px 14px 5px 6px;border:2px solid #8fa8dd;border-radius:22px;background:#fff;font-size:15px;text-align:left}
+.t-etiqueta:hover,.t-etiqueta[aria-expanded=true]{background:#e3ebfb;border-color:var(--accion)}
+.t-etiqueta b{background:var(--accion);color:#fff;border-radius:16px;padding:4px 11px;font-size:14px}
+.t-comentario{position:fixed;z-index:53;width:min(470px,calc(100vw - 24px));background:var(--accion);color:#fff;border-radius:18px;padding:16px 18px;font-size:16px;box-shadow:0 10px 30px #071130aa;animation:inflar .2s ease-out}
+.t-comentario::before{content:"";position:absolute;left:var(--pico);top:-8px;width:18px;height:18px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:3px}
+.t-comentario.t-sobre::before{top:auto;bottom:-8px}
+.t-comentario strong{font-size:18px;line-height:1.35;display:block;margin-bottom:6px}
+.t-comentario ul{list-style:none;padding:0;margin:10px 0;display:flex;flex-wrap:wrap;gap:8px}
+.t-comentario li{background:#fff;color:var(--tinta);border-radius:10px;padding:5px 11px;font-weight:700}
+.t-comentario .t-cuidado b{color:#ffdc2e}
+.t-comentario .btn.pri{margin-top:12px;background:#ffdc2e;border-color:#ffdc2e;color:var(--tinta)}
+
+/* Guía paso a paso: pizarra, foco y nubes */
+.t-pasos-nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.t-pizarra{display:grid;gap:38px;justify-items:center;padding:12px 0}
+.t-fila-g{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:center;font-size:27px;font-weight:700;border-radius:14px;padding:4px 10px}
+.t-fila-g.t-ancha{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.t-fila-g.t-igual{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);width:min(100%,540px)}.t-igual .t-celda:first-child{justify-self:end}.t-igual .t-celda:last-child{justify-self:start}
+.t-celda{display:flex;align-items:center;justify-content:center;gap:5px;padding:4px 12px;border-radius:12px;min-width:0}
+.t-celda .t-visual{flex:1;min-width:0}.t-celda .t-visual .t-fila-barra{margin:0}
+.t-guiando .t-tapado{visibility:hidden}
+.t-pieza{min-width:42px;min-height:42px;padding:0 7px;border:0;border-radius:9px;background:#e3ebfb;font-weight:700}
+.t-pieza:hover{background:#cfdcfb}
+.t-pieza.t-abierta{background:#ffdc2e}
+.t-fr-g{display:inline-flex;flex-direction:column}
+.t-fr-g .t-pieza:first-child{border-radius:9px 9px 0 0;border-bottom:3px solid var(--tinta)}
+.t-fr-g .t-pieza:last-child{border-radius:0 0 9px 9px}
+.t-foco{position:fixed;inset:0;width:100%;height:100%;z-index:50;pointer-events:none;animation:aparecer .25s}
+.t-foco rect.t-hoyo,.t-foco rect.t-aro{transition:x .35s,y .35s,width .35s,height .35s}
+.t-foco.t-quieto rect{transition:none!important}
+.t-aro{fill:none;stroke:#ffdc2e;stroke-width:4}
+.t-origen{fill:none;stroke:#ffdc2e;stroke-width:4;stroke-linecap:round;stroke-dasharray:9 8;animation:fluir .6s linear infinite}
+@keyframes fluir{to{stroke-dashoffset:-17}}
+.t-senal{position:fixed;z-index:51;width:34px;margin-left:-17px;pointer-events:none;animation:senalar .8s ease-in-out infinite alternate}
+@keyframes senalar{to{transform:translateY(9px)}}
+.t-aviso{position:fixed;z-index:52;width:min(480px,calc(100vw - 24px));background:var(--hoja);border-radius:var(--radio);padding:18px 20px;box-shadow:0 10px 34px #0007}
+.t-aviso.t-doble{width:min(640px,calc(100vw - 24px))}
+.t-av-cab{display:flex;align-items:center;gap:12px;font-weight:700;margin-bottom:8px}
+.t-puntos{display:flex;gap:5px}.t-puntos i{width:9px;height:9px;border-radius:50%;background:var(--linea)}.t-puntos i.t-ya{background:var(--accion)}
+.t-aviso .t-texto{font-size:19px}
+.t-a-la-vez{background:var(--ojo-f);border-radius:10px;padding:7px 12px;margin-bottom:12px}
+.t-pares{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.t-pares strong{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.t-letra{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#ffdc2e;color:var(--tinta);font-weight:700}
+.t-nube{width:min(390px,calc(100vw - 40px));border-radius:44px;padding:22px 30px 20px;filter:drop-shadow(0 8px 18px #0006);box-shadow:none;animation:inflar .25s ease-out}
+.t-nube::before{content:"";position:absolute;z-index:-1;left:11%;top:-20px;width:74px;height:74px;border-radius:50%;background:#fff;box-shadow:80px -12px 0 13px #fff,170px 2px 0 5px #fff,232px 14px 0 -6px #fff}
+.t-nube h2{font-size:19px;margin-bottom:6px}.t-nube .t-visual{margin-top:14px}
+@keyframes inflar{from{transform:scale(.8);opacity:0}}
+.t-balanza{width:100%;max-width:480px;display:block;margin:auto}
+.t-balanza text{font-size:19px;font-weight:700;text-anchor:middle;fill:#fff}
+.t-tira .t-fijo{background:#a9b6d0}.t-tira .t-caja-x{background:var(--c);color:#fff}
+.t-grande{font-size:30px;white-space:nowrap}
+.t-escribe .t-fr-in{display:inline-grid;gap:6px}.t-escribe .t-fr-in input{height:54px;width:96px}.t-escribe .t-fr-in hr{width:100%;margin:0;border:0;border-top:4px solid var(--tinta)}
+.t-pagina.t-guiando{padding-bottom:60vh}
+@media(max-width:520px){.t-fila-g{font-size:22px;gap:6px 8px;padding:4px 0}.t-celda{padding:4px 5px;gap:3px}.t-pieza{min-width:36px;padding:0 5px}.t-fila-g.t-igual{grid-template-columns:auto auto auto;justify-content:center;font-size:20px;gap:4px}.t-igual .t-celda{padding:4px 2px;gap:2px}.t-igual .t-pieza{min-width:31px;padding:0 3px}.t-pares{gap:10px}.t-aviso{padding:14px 16px}.t-aviso .t-acciones{gap:8px;margin-top:12px}.t-aviso .t-acciones .btn{padding:8px 13px}.t-etiqueta{margin-top:8px;font-size:14px}.t-formula{padding:8px 12px;margin:8px 0}.t-linea-f,.t-formula.t-corta .t-linea-f{font-size:17px;gap:4px 4px}.t-linea-f .t-nom{font-size:12px;max-width:62px;padding-right:4px}.t-mio{padding:1px 4px}.t-misma{padding:8px;gap:4px 8px}.t-misma b{font-size:20px}.t-formula ul,.t-formula>strong{font-size:14px}.t-aviso .t-texto,.t-pares{font-size:16px}.t-nube{padding:20px 24px}.t-nube::before{box-shadow:66px -10px 0 10px #fff,140px 2px 0 2px #fff,190px 12px 0 -8px #fff}}
+/* Laptops de pantalla baja */
+@media(min-width:521px) and (max-height:720px){.t-aviso{padding:12px 18px}.t-aviso.t-doble{width:min(720px,calc(100vw - 24px))}.t-aviso .t-texto{font-size:17px}.t-formula{padding:6px 12px;margin:8px 0}.t-linea-f{font-size:19px;padding:0;gap:3px 7px}.t-formula ul{margin-top:2px}.t-aviso .t-acciones{margin-top:10px}.t-misma{padding:4px 14px;margin-top:8px}.t-etiqueta{min-height:38px;padding-block:2px;margin-top:6px}}
+
+/* Ejercicios */
+
+.t-tira.t-pintable>button:hover{background:#edf2fc}
+.t-tira.t-pintable .t-relleno{animation-duration:.18s;animation-delay:0s}
+.t-escribe{display:flex;align-items:center;gap:12px;font-size:20px}
+.t-escribe input{width:120px;height:60px;border:3px solid var(--linea);border-radius:12px;text-align:center;font-size:28px;font-weight:700}
+
+
+.t-tutor .t-escribe input{width:120px;min-height:0;height:60px;font-weight:700;font-size:28px}.t-tutor .t-escribe .t-fr-in input{width:96px;height:54px}
+.t-pintable button:disabled{cursor:default}

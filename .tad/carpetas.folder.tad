@@ -1,0 +1,81 @@
+{
+  "linkedDiagrams": {
+    "src": "./carpetas.folder.diagrams/src.folder.tad"
+  },
+  "code": "\nfolder pruebas as 'pruebas' {\n  type: list\n  folder archivos as 'archivos'\n  file postgrest as 'postgrest.mjs'\n  file semilla as 'semilla.mjs'\n  file servidor as 'servidor.mjs'\n}\n\nfolder public as 'public' {\n  type: list\n  file logo as 'logo.png'\n}\n\nfolder src as 'src' {\n  type: list\n  folder accesos as 'accesos'\n  folder authentication as 'authentication'\n  folder avisos as 'avisos'\n  folder calificaciones as 'calificaciones'\n  folder colegio as 'colegio'\n  folder cursos as 'cursos'\n  folder horario as 'horario'\n  folder marco as 'marco'\n  folder panel as 'panel'\n  folder perfil as 'perfil'\n  folder sesiones as 'sesiones'\n  folder shared as 'shared'\n  folder tareas as 'tareas'\n  folder tutor as 'tutor'\n  file App as 'App.tsx'\n  file main as 'main.tsx'\n  file plantillas as 'plantillas.tsx'\n}\n\nfile bun as 'bun.lock'\n\nfile index as 'index.html'\n\nfile package as 'package.json'\n\nfile README as 'README.md'\n\nfile tsconfig_app as 'tsconfig.app.json'\n\nfile tsconfig as 'tsconfig.json'\n\nfile tsconfig_node as 'tsconfig.node.json'\n\nfile vite_config as 'vite.config.ts'\n",
+  "styles": {
+    "version": 1,
+    "nodes": {
+      "pruebas": {
+        "x": 80,
+        "y": 70,
+        "width": 170,
+        "height": 122
+      },
+      "public": {
+        "x": 350,
+        "y": 70,
+        "width": 170,
+        "height": 68
+      },
+      "src": {
+        "x": 620,
+        "y": 70,
+        "width": 170,
+        "height": 356
+      },
+      "bun": {
+        "x": 80,
+        "y": 220,
+        "width": 150,
+        "height": 44
+      },
+      "index": {
+        "x": 350,
+        "y": 215,
+        "width": 150,
+        "height": 44
+      },
+      "package": {
+        "x": 818,
+        "y": 215,
+        "width": 160,
+        "height": 44
+      },
+      "README": {
+        "x": 80,
+        "y": 360,
+        "width": 150,
+        "height": 44
+      },
+      "tsconfig_app": {
+        "x": 350,
+        "y": 360,
+        "width": 195,
+        "height": 44
+      },
+      "tsconfig": {
+        "x": 620,
+        "y": 454,
+        "width": 167,
+        "height": 44
+      },
+      "tsconfig_node": {
+        "x": 80,
+        "y": 505,
+        "width": 202,
+        "height": 44
+      },
+      "vite_config": {
+        "x": 350,
+        "y": 505,
+        "width": 174,
+        "height": 44
+      }
+    },
+    "edges": {},
+    "ports": {},
+    "providesInterfaces": {},
+    "requiredInterfaces": {}
+  }
+}

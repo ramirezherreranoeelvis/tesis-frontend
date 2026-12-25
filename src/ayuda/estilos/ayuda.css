@@ -1,0 +1,8 @@
+/* La ayuda de cada pregunta de una tarea. */
+.a-pregunta{font-size:19px;font-weight:600;line-height:1.5;margin-bottom:10px;max-width:66ch}
+.a-ejemplo ol,.a-guia ul{display:grid;gap:10px;margin:0 0 16px;padding-left:24px;max-width:66ch}
+.a-ejemplo ol{list-style:decimal}.a-guia ul{list-style:disc}
+.a-ejemplo blockquote{margin:8px 0 0;padding:8px 14px;border-left:4px solid var(--amarillo);background:var(--ojo-f);border-radius:0 12px 12px 0}
+.a-ejemplo mark{background:#ffe76b;font-weight:650;padding:1px 3px}
+.a-guia h3{margin:6px 0 8px}.a-guia p{max-width:66ch;margin-bottom:14px}
+.a-ahora{margin-top:16px;padding-top:14px;border-top:1px solid var(--linea)}

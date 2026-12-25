@@ -1,0 +1,72 @@
+/* Los dos tutoriales, el de Matemática y el de lectura. Todas sus clases empiezan con t- para no mezclarse con las del resto de la plataforma. */
+.t-pagina{min-height:100dvh}
+.t-aula{display:grid;gap:16px;align-content:start;max-width:1120px;margin:auto;padding:20px}
+.t-titulo{font-size:22px}
+.t-prueba{background:var(--claro);border-radius:12px;padding:8px 14px}
+.t-junto{white-space:nowrap}
+.t-arriba{--c:#1e4296;margin-bottom:8px}
+.t-tutor ul,.t-tutor ol{list-style:none}
+/* Agente */
+.t-agente{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center}
+.t-agente svg{width:76px;height:76px}
+.t-globo{position:relative;background:var(--hoja);border-radius:var(--radio);padding:14px 18px;font-size:19px;min-height:60px;display:flex;align-items:center}
+.t-globo::before{content:"";position:absolute;left:-9px;top:50%;width:18px;height:18px;background:inherit;transform:translateY(-50%) rotate(45deg);border-radius:3px}
+.t-globo.t-bien{background:var(--bien-f)} .t-globo.t-ojo{background:var(--ojo-f)}
+.t-cuerpo{animation:saludo .5s ease-out}
+@keyframes saludo{40%{transform:translateY(-7px)}}
+
+/* Escenario: la disposición la decide el agente */
+.t-escena{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.t-zona{background:var(--hoja);border-radius:var(--radio);padding:22px;min-width:0}
+.t-zona h2{font-size:17px;font-weight:700;margin-bottom:14px}
+.t-pista{background:var(--ojo-f)}
+.t-ejercicio{border:3px solid var(--accion)}
+@media(min-width:760px){
+  .t-d-dos-paneles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .t-d-dos-paneles .t-pista{grid-column:1/-1}
+  .t-d-reto .t-ejercicio{padding:44px 40px}
+  .t-d-reto .t-ejercicio .t-enunciado{font-size:27px}
+  .t-d-foco .t-zona:only-child{padding:32px 40px}
+}
+
+/* Modo tarea: etapas que se pueden saltar */
+.t-etapas{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;background:var(--accion);color:#fff;padding:10px 20px;border-bottom:5px solid var(--rojo)}
+.t-etapas .t-volver{min-height:44px;border:2px solid #8fa8dd;border-radius:12px;background:transparent;color:#fff;font-weight:650;padding:4px 14px}
+.t-etapas ol{list-style:none;display:flex;flex-wrap:wrap;gap:4px;margin:0;padding:0}
+.t-etapas li button{display:flex;align-items:center;gap:8px;min-height:44px;border:0;border-radius:12px;background:transparent;color:#fff;font-weight:600;padding:4px 12px;text-align:left}
+.t-etapas button:hover{background:var(--accion-osc)}
+.t-etapas :focus-visible{outline-color:var(--amarillo)}
+.t-etapas i{font-style:normal;display:grid;place-items:center;width:27px;height:27px;border-radius:50%;border:2px solid #8fa8dd;font-size:14px;flex:none}
+.t-etapas small{display:block;font-size:12px;font-weight:500;color:#dbe5fb}
+.t-etapas [aria-current]{background:var(--amarillo);color:var(--tinta)}.t-etapas [aria-current]:hover{background:var(--amarillo)}
+.t-etapas [aria-current] i{border-color:var(--tinta)}.t-etapas [aria-current] small{color:var(--tinta)}
+.t-pie-etapa{display:flex;flex-wrap:wrap;gap:10px}
+.t-tutor .t-resumen{padding-left:22px;margin:0;list-style:decimal}.t-resumen li{padding:9px 0;border-bottom:1px solid var(--linea)}.t-resumen li span{margin-right:12px}.t-resumen .si{color:var(--bien)}.t-resumen .no{color:var(--ojo)}
+@media(max-width:720px){.t-etapas{padding:8px 12px}.t-etapas li button:not([aria-current]) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.t-etapas li button{padding:4px 8px}}
+
+/* Ejercicios */
+.t-enunciado{font-size:21px;font-weight:600;margin-bottom:20px;text-wrap:pretty}
+.t-acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.t-opciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px}
+.t-opcion{min-height:92px;border:3px solid var(--linea);border-radius:14px;background:#fff;font-size:24px;font-weight:650}
+.t-opcion:hover{border-color:var(--accion)}
+.t-opcion.t-lado{font-size:18px}
+.t-opcion[aria-pressed=true]{border-color:var(--accion);background:#e3ebfb}
+.t-resuelto{border-color:var(--bien)}
+
+/* Pregunta libre */
+.t-pregunta{display:flex;flex-wrap:wrap;gap:10px}
+.t-pregunta input{flex:1 1 220px;min-width:0;min-height:48px;border:2px solid var(--linea);border-radius:12px;padding:6px 16px;background:#fff}
+.t-pregunta input::placeholder{color:#5f6d8a}
+
+@media(max-width:520px){.t-aula{padding:12px}.t-zona{padding:16px}.t-agente{grid-template-columns:54px 1fr}.t-agente svg{width:54px;height:54px}.t-globo{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.t-tutor .t-pregunta input{width:auto;font-weight:400}
+.t-opcion:disabled{cursor:default}
+
+/* Material aprobado por el docente */
+.t-recurso{border:2px solid #8fa8dd;border-radius:14px;padding:4px 14px;background:#f5f8ff}.t-recurso+.t-recurso{margin-top:10px}
+.t-recurso summary{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;min-height:46px;cursor:pointer}.t-recurso summary::before{content:"+";font-weight:750;color:var(--accion);font-size:22px}.t-recurso[open] summary::before{content:"−"}
+.t-recurso summary::-webkit-details-marker{display:none}.t-recurso summary span{color:var(--suave);font-size:15px}.t-recurso p{padding:4px 0 12px;max-width:66ch}
+.t-tutor .t-repasa{margin:20px 0 8px}
+.t-tutor blockquote{margin:0 0 10px;padding:8px 16px;border-left:5px solid var(--amarillo);background:var(--ojo-f);border-radius:0 12px 12px 0}

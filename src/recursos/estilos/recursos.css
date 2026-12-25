@@ -1,0 +1,8 @@
+.recursos li+li{border-top:1px solid var(--linea)}
+.recurso{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 18px;align-items:center;padding:12px 0}
+.recurso-form{gap:18px}.recurso-form .hoja>h2{margin:0}
+.e-pregunta{gap:14px}
+.e-opciones{display:grid;gap:8px}.e-opciones>p{font-weight:600}
+.e-opcion{display:grid;grid-template-columns:26px minmax(0,1fr);align-items:center;gap:10px}
+.e-opcion input[type=radio]{width:22px;min-height:22px;height:22px;margin:0;padding:0;accent-color:var(--accion)}
+@media(max-width:760px){.recurso{grid-template-columns:minmax(0,1fr)}.recurso .fila-e{margin:0}}
