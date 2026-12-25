@@ -13,9 +13,9 @@ import TemplateTutor from '../templates/TemplateTutor'
 export default function PagePracticaTema() {
   const { cursoId = '', semana = '', tema = '' } = useParams(), titulo = TEMAS_MATE[tema as TemaMate] ?? ''
   const { datos, error, recargar } = useCarga(() => tutorManager.practicar(cursoId, Number(semana) || 0, tema), [cursoId, semana, tema])
-  const { estado, actuar, volver } = useAgente(null, datos?.inicio, tutorManager.avanzar, `/curso/${cursoId}/sesion/${semana}/practica`)
+  const { estado, pensando, actuar, volver } = useAgente(null, datos?.inicio, tutorManager, `/curso/${cursoId}/sesion/${semana}/practica`)
   useTitulo(titulo ? `Practicar: ${titulo}` : 'Practicar')
   if (!datos) return <main className="vista"><TemplateCarga error={error} alReintentar={recargar} /></main>
   if (!estado) return <main className="vista"><TemplateNoEncontrado /></main>
-  return <TemplateTutor titulo={titulo} prueba={false} estado={estado} alActuar={actuar} alVolver={volver} />
+  return <TemplateTutor titulo={titulo} prueba={false} pensando={pensando} estado={estado} alActuar={actuar} alVolver={volver} />
 }

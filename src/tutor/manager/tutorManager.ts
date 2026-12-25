@@ -1,9 +1,11 @@
 import { avanceManager } from '@/shared/agente/avanceManager'
 import { fuentesManager } from '@/shared/agente/fuentesManager'
+import { iaManager } from '@/shared/agente/iaManager'
 import { temasDe } from '@/shared/lib/temas'
 import type { Perfil } from '@/shared/tipos'
 import { tutorApi as api } from '../api/tutorApi'
-import { avanzar, iniciar } from '../service/tutorService'
+import { avanzar, explicarConIa, iniciar } from '../service/tutorService'
+import type { Paso } from '../service/tutorTipos'
 
 export const tutorManager = {
   async abrir(tarea: string, perfil: Perfil) {
@@ -26,4 +28,9 @@ export const tutorManager = {
     return { pregunta: p.texto, inicio: iniciar({ tema: p.tema, ejercicios: 3, datos, recursos: await api.recursos(p.tema), fuentes: t.fuentes, libre: true }) }
   },
   avanzar,
+  /* Lo que las reglas no encontraron. Si la IA tampoco puede, queda el paso de siempre. */
+  async consultar(paso: Paso) {
+    const r = await iaManager.explicar(paso.consulta ?? '', paso.estado.config.fuentes ?? [])
+    return r ? explicarConIa(paso, r) : paso
+  },
 }

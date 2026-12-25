@@ -11,9 +11,9 @@ import TemplateLectura from '../templates/TemplateLectura'
 export default function PageLectura() {
   const { tareaId = '' } = useParams(), { perfil } = useSesion()
   const { datos, error, recargar } = useCarga(() => lecturaManager.abrir(tareaId, perfil), [tareaId, perfil.id])
-  const { estado, prueba, actuar, volver } = useAgente(tareaId, datos?.inicio, lecturaManager.avanzar)
+  const { estado, prueba, pensando, actuar, volver } = useAgente(tareaId, datos?.inicio, lecturaManager)
   useTitulo(datos?.titulo ? `Lectura: ${datos.titulo}` : 'Lectura')
   if (!datos) return <main className="vista"><TemplateCarga error={error} alReintentar={recargar} /></main>
   if (!estado) return <main className="vista"><TemplateNoEncontrado /></main>
-  return <TemplateLectura titulo={datos.titulo ?? ''} prueba={prueba} estado={estado} alActuar={actuar} alVolver={volver} />
+  return <TemplateLectura titulo={datos.titulo ?? ''} prueba={prueba} pensando={pensando} estado={estado} alActuar={actuar} alVolver={volver} />
 }

@@ -17,6 +17,6 @@ export const fuentesManager = {
   },
   deTarea: async (id: string) => (await fuentesManager.tareaConPreguntas(id))?.fuentes ?? [],
   /* Queda en la bitácora qué ayuda pidió. Si falla, la ayuda se muestra igual. */
-  registrarAyuda: (tarea: string, perfil: Perfil, p: PreguntaTarea) =>
-    void avanceManager.guardar(tarea, perfil, { estado: { etapas: ['', '', '', ''], lista: [] }, eventos: [{ regla: 'R16 · Ayudar en una pregunta de la tarea', detalle: { pregunta: p.texto, ayuda: p.tipo } }], dudas: [], avanzo: false }).catch(() => {}),
+  registrarAyuda: (tarea: string, perfil: Perfil, p: PreguntaTarea, conIa = false) =>
+    void avanceManager.guardar(tarea, perfil, { estado: { etapas: ['', '', '', ''], lista: [] }, eventos: [{ regla: 'R16 · Ayudar en una pregunta de la tarea', detalle: { pregunta: p.texto, ayuda: p.tipo, ...conIa && { ia: 'sí' } } }], dudas: [], avanzo: false }).catch(() => {}),
 }

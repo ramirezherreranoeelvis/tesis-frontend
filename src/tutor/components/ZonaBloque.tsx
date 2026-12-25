@@ -27,5 +27,5 @@ interface Props { bloque: Exclude<Bloque, { tipo: 'guia' | 'practica' }>; inerte
 export function ZonaBloque({ bloque: b, inerte, alGuia, alVolver, alRepetir }: Props) {
   return <section className={`t-zona ${b.tipo === 'pista' ? 't-pista' : ''}`} inert={inerte}>
     {b.tipo === 'pista' && <><h2>Pista</h2><p><Lectura>{b.texto}</Lectura></p></>}{b.tipo === 'formula' && <FormulaALaVista formula={b.formula} />}
-    {b.tipo === 'dibujo' && <DibujoExplicado bloque={b} alGuia={alGuia} />}{b.tipo === 'recurso' && <RecursoDelDocente recurso={b.recurso} />}{b.tipo === 'documento' && <><h2>Preguntaste: {b.duda}</h2>{b.frases.map(f => <blockquote key={f.frase}><p>«{f.frase}»</p><small>{f.origen}</small></blockquote>)}</>}{b.tipo === 'fin' && <Resultado lista={b.lista} repasar={b.repasar} libre={b.libre} alVolver={alVolver} alRepetir={alRepetir} />}</section>
+    {b.tipo === 'dibujo' && <DibujoExplicado bloque={b} alGuia={alGuia} />}{b.tipo === 'recurso' && <RecursoDelDocente recurso={b.recurso} />}{b.tipo === 'documento' && <><h2>Preguntaste: {b.duda}</h2>{b.explicacion && <p>{b.explicacion}</p>}{b.frases.map(f => <blockquote key={f.frase}><p>«{f.frase}»</p><small>{f.origen}</small></blockquote>)}</>}{b.tipo === 'fin' && <Resultado lista={b.lista} repasar={b.repasar} libre={b.libre} alVolver={alVolver} alRepetir={alRepetir} />}</section>
 }

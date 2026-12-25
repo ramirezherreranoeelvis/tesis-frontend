@@ -12,9 +12,9 @@ import TemplateTutor from '../templates/TemplateTutor'
 export default function PageAyudaTema() {
   const { tareaId = '', n = '' } = useParams(), { perfil } = useSesion()
   const { datos, error, recargar } = useCarga(() => tutorManager.ayudar(tareaId, Number(n) || 0, perfil), [tareaId, n, perfil.id])
-  const { estado, actuar, volver } = useAgente(null, datos?.inicio, tutorManager.avanzar, `/tarea/${tareaId}`)
+  const { estado, pensando, actuar, volver } = useAgente(null, datos?.inicio, tutorManager, `/tarea/${tareaId}`)
   useTitulo('Ayuda del agente')
   if (!datos) return <main className="vista"><TemplateCarga error={error} alReintentar={recargar} /></main>
   if (!estado) return <main className="vista"><TemplateNoEncontrado /></main>
-  return <TemplateTutor titulo={`Ayuda con: ${datos.pregunta}`} prueba={false} aviso="Aquí verás ejemplos parecidos. Tu pregunta la resuelves tú." estado={estado} alActuar={actuar} alVolver={volver} />
+  return <TemplateTutor titulo={`Ayuda con: ${datos.pregunta}`} prueba={false} aviso="Aquí verás ejemplos parecidos. Tu pregunta la resuelves tú." pensando={pensando} estado={estado} alActuar={actuar} alVolver={volver} />
 }

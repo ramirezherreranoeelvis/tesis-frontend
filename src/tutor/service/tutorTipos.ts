@@ -45,7 +45,7 @@ export type Bloque =
   | { tipo: 'dibujo'; vista: Vista; datos: Datos; formula: Formula; explicacion: string }
   | { tipo: 'practica'; practica: Practica }
   | { tipo: 'recurso'; recurso: Recurso }
-  | { tipo: 'documento'; duda: string; frases: Hallazgo[] }
+  | { tipo: 'documento'; duda: string; frases: Hallazgo[]; explicacion?: string }
   | { tipo: 'fin'; lista: Ejercicio[]; repasar: Recurso[]; libre: boolean }
 export interface Escena { id: number; disposicion: 'dos-paneles' | 'foco' | 'reto'; mensaje: string; tono: Tono; bloques: Bloque[] }
 

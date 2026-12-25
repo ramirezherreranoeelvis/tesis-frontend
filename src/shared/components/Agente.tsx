@@ -3,6 +3,7 @@ import type { EstadoEtapa } from '../tipos'
 import '../estilos/agente.css'
 
 /* Las piezas que comparten los tutoriales de Matemática y de lectura. */
+export const BUSCANDO = 'Déjame buscarlo en tus documentos…'
 export type Tono = '' | 'bien' | 'ojo'
 const BOCA: Record<Tono, string> = { bien: 'M34 50q9 11 18 0', ojo: 'M36 53h14', '': 'M36 51q7 5 14 0' }
 export function Agente({ mensaje, tono, inerte = false }: { mensaje: string; tono: Tono; inerte?: boolean }) {

@@ -1,13 +1,14 @@
 import type { Evento } from '@/shared/agente/avanceService'
 import { buscar, buscarEnFuentes, esLaMisma } from '@/shared/agente/busquedaService'
-import type { Fuente } from '@/shared/agente/fuentesService'
+import { origenDe, type Fuente } from '@/shared/agente/fuentesService'
+import type { Explicacion } from '@/shared/agente/iaService'
 import { sugerir } from '@/shared/agente/sugerenciasService'
 import { datosDe, parteDe, partesDe } from '@/shared/lib/lecturas'
 import { plural, sinTildes } from '@/shared/lib/texto'
 import type { Ejercicio, EstadoEtapa, Pregunta } from '@/shared/tipos'
 import type { Accion, Ayuda, Configuracion, EstadoLectura, Paso, TextoFuente } from './lecturaTipos'
 
-/* El agente de lectura: un motor de reglas, sin inteligencia artificial generativa.
+/* El agente de lectura: un motor de reglas. La IA, si está encendida, solo intenta lo que las reglas no encontraron (R17).
    Solo puede mostrar tres cosas: frases exactas de la lectura o de los documentos de clase, lo que escribió el docente (preguntas, opciones y pistas)
    y los avisos fijos de este archivo. La respuesta correcta la marca el docente, y lo que el alumno escribe con sus palabras lo califica él. Si algo no está en la lectura, lo dice y se lo envía al docente. */
 /* Practica con las preguntas del docente y con las que el agente arma del mismo texto, sin tocar las frases que se evalúan. */
@@ -101,8 +102,18 @@ function preguntar(e: EstadoLectura, duda: string): Paso {
   const deClase = e.etapa === 4 && p && !p.abierta && !e.resuelto ? [] : buscarEnFuentes(e.config.fuentes, duda)
   if (deClase.length) return paso(decir(e, e.config.libre ? 'Esto dicen los documentos de tu curso.' : 'Eso no está en esta lectura, pero sí en un documento de tu curso.', '', { tipo: 'encontre', duda, frases: deClase }), 'R15 · Responder con un documento de clase', { duda, documento: deClase[0].origen ?? '', cita: deClase[0].frase.slice(0, 200) })
   if (/^\W*(ayuda|no entiend|no se\b|no me acuerdo|una? pista|explica|como (es|se hace))/.test(sinTildes(duda))) return pedirAyuda(e)
-  if (e.config.libre) return paso(decir(e, 'Eso no está en los documentos de tu curso y no lo voy a inventar. Pregúntale a tu docente.', 'ojo'))
-  return derivar(e, duda, 'Eso no está en la lectura y no lo voy a inventar. Le envié tu pregunta a tu docente.')
+  /* Mientras hay una pregunta que cuenta por responder, tampoco se le consulta a la IA. */
+  const consulta = e.etapa === 4 && p && !e.resuelto ? undefined : duda
+  if (e.config.libre) return paso(decir(e, 'Eso no está en los documentos de tu curso y no lo voy a inventar. Pregúntale a tu docente.', 'ojo'), '', {}, { consulta })
+  return { ...derivar(e, duda, 'Eso no está en la lectura y no lo voy a inventar. Le envié tu pregunta a tu docente.'), consulta }
+}
+/* Todo lo que la IA puede leer: esta lectura y los documentos del curso. */
+const comoFuente = ({ texto, partes }: Configuracion): Fuente => ({ titulo: texto.titulo, semana: 0, contenido: texto.contenido, partes, practica: false })
+export const fuentesDe = ({ config }: EstadoLectura): Fuente[] => [comoFuente(config), ...config.fuentes.filter(f => f.contenido !== config.texto.contenido)]
+/* Cambia el «no lo encontré» por la explicación de la IA, siempre con la frase del documento que la respalda. */
+export function explicarConIa({ estado: e, consulta: duda = '' }: Paso, { explicacion, frases }: Explicacion): Paso {
+  const lectura = origenDe(comoFuente(e.config)), citas = frases.map(f => f.origen === lectura ? { frase: f.frase, parte: f.parte } : f)
+  return paso(decir(e, e.config.libre ? 'Te lo explico con los documentos de tu curso.' : 'Te lo explico con lo que dice el texto.', '', { tipo: 'encontre', duda, frases: citas, explicacion }), 'R17 · Explicar con IA un documento de clase', { duda, explicacion, documento: frases[0].origen ?? '', cita: frases[0].frase.slice(0, 200) })
 }
 
 export function avanzar(e: EstadoLectura, a: Accion): Paso {

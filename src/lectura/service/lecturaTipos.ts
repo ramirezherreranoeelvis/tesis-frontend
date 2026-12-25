@@ -8,12 +8,12 @@ import type { Pregunta } from '@/shared/tipos'
 export interface TextoFuente { id: string; version: number; titulo: string; fuente: string; competencia: string; contenido: string; preguntas: Pregunta[] }
 /* fuentes: los documentos de la sesión y de las anteriores. libre: práctica sin tarea, que no se guarda ni avisa al docente. */
 export interface Configuracion { texto: TextoFuente; partes: string[][]; practicar: Pregunta[]; evaluar: Pregunta[]; fuentes: Fuente[]; libre: boolean }
-/* Lo que el agente muestra además del texto y la pregunta. */
+/* Lo que el agente muestra además del texto y la pregunta. explicacion solo viene cuando respondió la IA. */
 export type Ayuda =
   | { tipo: 'pista'; texto: string }
   | { tipo: 'parte'; parte: number }
   | { tipo: 'cita'; frase: string; parte: number }
-  | { tipo: 'encontre'; duda: string; frases: Hallazgo[] }
+  | { tipo: 'encontre'; duda: string; frases: Hallazgo[]; explicacion?: string }
 
 /* pregunta y orden dicen qué pregunta sigue y en qué orden salen sus opciones. parte es la que se lee, desde 1. */
 export interface EstadoLectura extends Avance {

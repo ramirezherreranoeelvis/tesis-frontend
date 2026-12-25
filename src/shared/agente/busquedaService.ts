@@ -16,7 +16,7 @@ const PIDE: [RegExp, (frase: string) => boolean][] = [
 ]
 const MAXIMO = 2
 /* La misma palabra vale más que un sinónimo. */
-const coincide = (a: string, b: string) => parecidas(a, b) ? 1 : sonSinonimos(a, b) ? .9 : 0
+export const coincide = (a: string, b: string) => parecidas(a, b) ? 1 : sonSinonimos(a, b) ? .9 : 0
 
 export function buscar(partes: string[][], duda: string): Hallazgo[] {
   const palabras = palabrasDe(unirFrases(duda)), pide = PIDE.find(([r]) => r.test(sinTildes(duda)))?.[1]

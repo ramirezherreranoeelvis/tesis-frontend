@@ -1,5 +1,6 @@
 import { buscarEnFuentes } from '@/shared/agente/busquedaService'
 import type { Evento } from '@/shared/agente/avanceService'
+import type { Explicacion } from '@/shared/agente/iaService'
 import { plural, sinTildes } from '@/shared/lib/texto'
 import type { Ejercicio, EstadoEtapa } from '@/shared/tipos'
 import { diagnosticar, enTexto, esCorrecta, nuevaPractica, nuevoEjemplo } from './ejerciciosService'
@@ -7,7 +8,7 @@ import { crearFormula, DEFINICIONES, explicar, VISTAS } from './explicacionServi
 import { crearGuia } from './guiaService'
 import type { Accion, Bloque, Configuracion, EstadoTutor, Escena, Paso, Recurso, Respuesta } from './tutorTipos'
 
-/* El agente: un motor de reglas. Recibe el estado y lo que hizo el alumno, y devuelve el estado nuevo.
+/* El agente: un motor de reglas. La IA, si está encendida, solo intenta las dudas que ellas no resolvieron (R17). Recibe el estado y lo que hizo el alumno, y devuelve el estado nuevo.
    Cada regla tiene su nombre porque queda en la bitácora de la tesis. */
 type Vista = Omit<Escena, 'id'>
 const vista = (disposicion: Escena['disposicion'], mensaje: string, bloques: Bloque[], tono: Escena['tono'] = ''): Vista => ({ disposicion, mensaje, tono, bloques })
@@ -110,9 +111,14 @@ function preguntar(antes: EstadoTutor, duda: string): Paso {
   if (frases.length) return paso(mostrar(e, vista('dos-paneles', 'Esto dicen los documentos de tu curso.', [{ tipo: 'documento', duda, frases }, practica(e)])), 'R15 · Responder con un documento de clase', { duda, documento: frases[0].origen ?? '', cita: frases[0].frase.slice(0, 200) })
   /* No hay una respuesta aprobada: no inventa, se la envía al docente. */
   const bloques = antes.resuelto ? [practica(e)] : e.escena.bloques
-  if (e.config.libre) return paso(mostrar(e, { ...e.escena, bloques, mensaje: 'Eso no está en los documentos de tu curso y no lo voy a inventar. Pregúntale a tu docente.', tono: 'ojo' }), '')
-  return paso(mostrar(e, { ...e.escena, bloques, mensaje: 'No tengo una respuesta segura para eso, así que se la envié a tu docente.', tono: 'ojo' }), 'R11 · Derivar una pregunta', { duda }, { dudas: [duda] })
+  /* En los ejercicios que cuentan no se le consulta a la IA. Tampoco si no hay documentos que pueda leer. */
+  const consulta = e.etapa === 4 || !e.config.fuentes?.length ? undefined : duda
+  if (e.config.libre) return paso(mostrar(e, { ...e.escena, bloques, mensaje: 'Eso no está en los documentos de tu curso y no lo voy a inventar. Pregúntale a tu docente.', tono: 'ojo' }), '', {}, { consulta })
+  return paso(mostrar(e, { ...e.escena, bloques, mensaje: 'No tengo una respuesta segura para eso, así que se la envié a tu docente.', tono: 'ojo' }), 'R11 · Derivar una pregunta', { duda }, { dudas: [duda], consulta })
 }
+/* Cambia el «no tengo una respuesta» por la explicación de la IA, siempre con la frase del documento que la respalda. */
+export const explicarConIa = ({ estado: e, consulta: duda = '' }: Paso, { explicacion, frases }: Explicacion): Paso =>
+  paso(mostrar(e, vista('dos-paneles', 'Te lo explico con los documentos de tu curso.', [{ tipo: 'documento', duda, frases, explicacion }, practica(e)])), 'R17 · Explicar con IA un documento de clase', { duda, explicacion, documento: frases[0].origen ?? '', cita: frases[0].frase.slice(0, 200) })
 
 export function avanzar(e: EstadoTutor, accion: Accion): Paso {
   switch (accion.tipo) {

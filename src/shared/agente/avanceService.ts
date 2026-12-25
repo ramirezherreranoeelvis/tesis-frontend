@@ -4,8 +4,8 @@ import type { AvanceFila } from './avanceApi'
 /* Lo que comparten los dos agentes, el de Matemática y el de lectura: cómo se guarda el avance de un alumno. */
 export interface Evento { regla: string; detalle: Record<string, string> }
 export interface Avance { etapas: EstadoEtapa[]; lista: Ejercicio[] }
-/* Lo que cambia con cada acción y lo que hay que guardar. */
-export interface Paso<E extends Avance = Avance> { estado: E; eventos: Evento[]; dudas: string[]; avanzo: boolean }
+/* Lo que cambia con cada acción y lo que hay que guardar. consulta: una duda que las reglas no pudieron responder y que la IA, si está encendida, puede intentar. */
+export interface Paso<E extends Avance = Avance> { estado: E; eventos: Evento[]; dudas: string[]; avanzo: boolean; consulta?: string }
 /* Lo que falta enviar a la base. */
 export interface Pendiente { avance: Avance | null; dudas: string[]; eventos: Evento[] }
 const VACIO: Pendiente = { avance: null, dudas: [], eventos: [] }

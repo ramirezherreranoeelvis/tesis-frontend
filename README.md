@@ -1,6 +1,6 @@
 # Agente académico, web
 
-Plataforma del colegio con cursos, tareas, notas, avisos y un agente que sigue reglas (no usa IA): practica Matemática y ayuda a leer textos de letras.
+Plataforma del colegio con cursos, tareas, notas, avisos y un agente que sigue reglas (la IA está preparada, pero apagada): practica Matemática y ayuda a leer textos de letras.
 React 19, TypeScript, Vite y Supabase.
 
 ## Empezar
@@ -49,6 +49,25 @@ Una lectura aprobada guarda su versión: si cambia, las tareas ya respondidas co
 El agente compara palabras: conoce sinónimos comunes («disculparse» y «pedir perdón»), pero no saca conclusiones que el texto no dice.
 
 Las alertas de tareas por vencer salen cada hora si `pg_cron` está encendido en Supabase (Database, Extensions). Si no, salen cuando el alumno entra.
+
+### Encender la IA
+
+Hoy está apagada y no gasta nada. Al encenderla, primero responden las reglas y la IA solo entra cuando no encuentran algo:
+
+| Cuándo | Qué hace la IA |
+| --- | --- |
+| El alumno pregunta y las reglas no encuentran la frase | Explica con palabras fáciles y muestra la frase del documento |
+| Una pregunta de la tarea es de investigar | Propone palabras para buscar y preguntas más pequeñas |
+| Una pregunta es de resolver y no hay ejemplo | Crea un ejemplo parecido con los documentos |
+
+No entra en las preguntas y ejercicios que cuentan ni en las evaluaciones. `iaService` revisa cada respuesta: si la frase no está en el documento, trae números de otro lado o se sale del personaje, no se muestra y todo sigue como sin IA.
+
+1. En Supabase, SQL Editor, ejecuta `supabase/migrations/20261225020000_ia.sql`: pone un tope de 15 pedidos al día por persona.
+2. En Edge Functions, crea la función `agente-ia` con los dos archivos de `supabase/functions/agente-ia`.
+3. En Edge Functions, Secrets, agrega `ANTHROPIC_API_KEY` con tu clave de Claude Console. Nunca la pongas en la web ni en `.env.local`.
+4. En `src/shared/agente/iaManager.ts`, quita las dos barras de la última línea.
+
+Los prompts están en `supabase/functions/agente-ia/prompts.ts`. Si los cambias, vuelve a publicar la función.
 
 ## Arquitectura
 

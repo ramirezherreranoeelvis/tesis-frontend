@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { Agente, BarraEtapas, PieEtapa, Preguntar } from '@/shared/components/Agente'
+import { Agente, BarraEtapas, BUSCANDO, PieEtapa, Preguntar } from '@/shared/components/Agente'
 import { ETAPAS } from '@/shared/constantes'
 import { Ejercicio } from '../components/Ejercicio'
 import { GuiaPasos, type EnFoco } from '../components/GuiaPasos'
@@ -10,8 +10,8 @@ import '../estilos/tutor.css'
 
 const NADA: EnFoco = { paso: null, nube: null }
 
-interface Props { titulo?: string; prueba?: boolean; aviso?: string; estado?: EstadoTutor; alActuar?: (a: Accion) => void; alVolver?: () => void }
-export default function TemplateTutor({ titulo = 'Halla el valor de x', prueba = true, aviso = '', estado = ESTADO, alActuar = () => {}, alVolver = () => {} }: Props) {
+interface Props { titulo?: string; prueba?: boolean; aviso?: string; pensando?: boolean; estado?: EstadoTutor; alActuar?: (a: Accion) => void; alVolver?: () => void }
+export default function TemplateTutor({ titulo = 'Halla el valor de x', prueba = true, aviso = '', pensando = false, estado = ESTADO, alActuar = () => {}, alVolver = () => {} }: Props) {
   const { escena, etapa, etapas } = estado, hayGuia = escena.bloques.some(b => b.tipo === 'guia')
   const [abierto, setAbierto] = useState<{ escena: number; foco: EnFoco } | null>(null)
   /* Una escena con guía empieza siempre en el primer paso. */
@@ -34,11 +34,11 @@ export default function TemplateTutor({ titulo = 'Halla el valor de x', prueba =
 
   return <div className={`t-tutor t-pagina ${activo ? 't-guiando' : ''}`}><BarraEtapas nombres={ETAPAS} etapa={etapa} etapas={etapas} inerte={activo} libre={estado.config.libre} alElegir={k => alActuar({ tipo: 'etapa', etapa: k })} alVolver={alVolver} />
     <main className="t-aula"><h1 className="t-titulo" tabIndex={-1}>{titulo}</h1>{prueba && <p className="t-prueba">Estás viendo el tutorial como lo ve un alumno. Nada de lo que hagas aquí se guarda.</p>}{aviso && <p className="t-prueba">{aviso}</p>}
-      <Agente mensaje={escena.mensaje} tono={escena.tono} inerte={activo} />
+      <Agente mensaje={pensando ? BUSCANDO : escena.mensaje} tono={pensando ? '' : escena.tono} inerte={activo} />
       <div className={`t-escena t-d-${escena.disposicion}`} key={escena.id}>{escena.bloques.map((b, i) => b.tipo === 'practica' ? <Ejercicio key={i} practica={b.practica} resuelto={estado.resuelto} inerte={activo} alResponder={respuesta => alActuar({ tipo: 'responder', respuesta })} alSiguiente={() => alActuar({ tipo: 'siguiente' })} />
         : b.tipo === 'guia' ? <section className="t-zona" key={i}><GuiaPasos guia={b.guia} foco={foco} alEnfocar={enfocar} alSalir={salir} alMirar={que => alActuar({ tipo: 'mirar', que })} /></section>
           : <ZonaBloque key={i} bloque={b} inerte={activo} alGuia={() => alActuar({ tipo: 'guia' })} alVolver={alVolver} alRepetir={() => alActuar({ tipo: 'repetirEjercicios' })} />)}</div>
       <PieEtapa nombres={ETAPAS} etapa={etapa} hecho={etapas[etapa - 1] === 'hecho'} inerte={activo} alOtro={() => alActuar({ tipo: 'otro' })} alElegir={k => alActuar({ tipo: 'etapa', etapa: k })} />
-      <Preguntar ejemplo={estado.config.tema === 'ecuacion' ? '¿qué es una ecuación?' : '¿qué es el denominador?'} inerte={activo} alPreguntar={texto => alActuar({ tipo: 'preguntar', texto })}>
+      <Preguntar ejemplo={estado.config.tema === 'ecuacion' ? '¿qué es una ecuación?' : '¿qué es el denominador?'} inerte={activo || pensando} alPreguntar={texto => alActuar({ tipo: 'preguntar', texto })}>
         {!escena.bloques.some(b => b.tipo === 'guia' || b.tipo === 'dibujo' || b.tipo === 'fin') && <button className="btn" type="button" onClick={() => alActuar({ tipo: 'guia' })}>Ver paso a paso</button>}</Preguntar></main></div>
 }

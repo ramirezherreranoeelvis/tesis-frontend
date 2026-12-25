@@ -1,9 +1,10 @@
 import { useState } from 'react'
 
 /* Enseña a buscar. No busca por el alumno ni da la respuesta. */
-export function GuiaInvestigar({ claves, revisar }: { claves: string[]; revisar: string[] }) {
+export function GuiaInvestigar({ claves, preguntas, revisar }: { claves: string[]; preguntas: string[]; revisar: string[] }) {
   const [paso, setPaso] = useState(0)
   const PASOS = [
+    ...preguntas.length ? [['Divide tu pregunta', <ul key="p">{preguntas.map(p => <li key={p}>{p}</li>)}</ul>] as const] : [],
     ['Elige las palabras para buscar', <p key="p">No copies toda la pregunta. Busca con pocas palabras{claves.length > 0 && <>, por ejemplo: <b>{claves.join(' ')}</b></>}.</p>],
     ['Empieza por fuentes confiables', <ul key="p">{revisar.length > 0 && <li>Tus documentos de clase: {revisar.join('; ')}.</li>}<li>Tus libros del colegio y la biblioteca.</li><li>Páginas que terminan en <b>.gob.pe</b> (Estado) o <b>.edu.pe</b> (colegios y universidades).</li><li>Museos, institutos y enciclopedias.</li></ul>],
     ['Revisa si puedes confiar', <ul key="p"><li>¿Dice quién lo escribió?</li><li>¿Tiene fecha y es reciente?</li><li>¿Explica con datos, o solo opina o quiere vender algo?</li></ul>],

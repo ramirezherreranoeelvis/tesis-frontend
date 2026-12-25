@@ -4,7 +4,7 @@ import type { Ayuda, EstadoLectura } from '../service/lecturaTipos'
 export function AyudaLectura({ ayuda: a, alDerivar, alCerrar }: { ayuda: Ayuda | null; alDerivar?: () => void; alCerrar: () => void }) {
   if (a?.tipo === 'pista') return <section className="t-zona t-pista"><h2>Pista</h2><p>{a.texto}</p></section>
   if (a?.tipo !== 'encontre') return null
-  return <section className="t-zona l-encontre"><h2>Preguntaste: {a.duda}</h2>{a.frases.map(f => <blockquote key={f.frase}><p>«{f.frase}»</p><small>{f.origen ?? `Parte ${f.parte} de la lectura`}</small></blockquote>)}
+  return <section className="t-zona l-encontre"><h2>Preguntaste: {a.duda}</h2>{a.explicacion && <p>{a.explicacion}</p>}{a.frases.map(f => <blockquote key={f.frase}><p>«{f.frase}»</p><small>{f.origen ?? `Parte ${f.parte} de la lectura`}</small></blockquote>)}
     <div className="t-acciones"><button className="btn" onClick={alCerrar}>Entendido</button>{alDerivar && <button className="btn" onClick={alDerivar}>No es lo que buscaba, preguntar a mi docente</button>}</div></section>
 }
 
